@@ -1,81 +1,1110 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.5">
-  <style type="text/css">
-    body {background-color: #06090f}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 16.0px 'Helvetica Neue'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #8291a9; -webkit-text-stroke: #8291a9}
-    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1; min-height: 15.0px}
-    p.p5 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Helvetica Neue'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 9.0px '.AppleSystemUIFontMonospaced'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 3.5px '.AppleSystemUIFontMonospaced'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p8 {margin: 0.0px 0.0px 0.0px 0.0px; font: 8.0px '.SF NS'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px '.SF NS'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p10 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px '.SF NS'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p11 {margin: 0.0px 0.0px 0.0px 0.0px; font: 9.0px '.SF NS'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p12 {margin: 0.0px 0.0px 0.0px 0.0px; font: 8.5px 'Helvetica Neue'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p13 {margin: 0.0px 0.0px 0.0px 0.0px; font: 7.0px '.AppleSystemUIFontMonospaced'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1}
-    p.p14 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px '.SF NS'; color: #8291a9; -webkit-text-stroke: #8291a9}
-    p.p15 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: center; font: 12.0px '.SF NS'; color: #0a0c10; -webkit-text-stroke: #0a0c10; background-color: #fedd0a}
-    p.p16 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: right; font: 11.0px 'Helvetica Neue'; color: #8291a9; -webkit-text-stroke: #8291a9}
-    span.s1 {font-kerning: none}
-    span.s2 {font-kerning: none; color: #fedd0a; -webkit-text-stroke: 0px #fedd0a}
-    span.s3 {font-kerning: none; background-color: rgba(10, 14, 20, 0.85)}
-    span.s4 {font: 12.0px 'Apple Symbols'; font-kerning: none; background-color: #0f141e}
-    span.s5 {font-kerning: none; background-color: #0f141e}
-    span.s6 {font: 13.0px 'Helvetica Neue'; font-kerning: none; color: #fedd0a; background-color: #0f141e; -webkit-text-stroke: 0px #fedd0a}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAN Installation — Scope of Work</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #050912;
+    --bg-2: #0b121e;
+    --panel: #121a28;
+    --panel-2: #1a2334;
+    --line: #243149;
+    --text: #f5f5f4;
+    --text-dim: #94a3b8;
+    --hi-vis: #ffe100;
+    --safety-orange: #ff8c1a;
+    --solar-cyan: #22d3ee;
+    --c-proc: #0cb560;
+    --c-trench: #c2410c;
+    --c-frame: #f97316;
+    --c-rough: #facc15;
+    --c-trim: #94a3b8;
+    --c-hot: #ef4444;
+    --c-final: #06b6d4;
+  }
+  html, body { background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    padding: 18px 22px 30px;
+  }
+  .stage { max-width: 1500px; margin: 0 auto; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 6px 4px 16px;
+    border-bottom: 2px solid var(--hi-vis);
+    margin-bottom: 22px;
+    position: relative;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px; height: 2px; width: 60px;
+    background: var(--safety-orange);
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  h1 .accent { color: var(--hi-vis); }
+  .title-2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(10, 16, 26, 0.85);
+    border: 1px solid var(--line);
+    padding: 10px 16px;
+    border-radius: 8px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 10px; }
+  .legend-icon {
+    width: 36px; height: 36px;
+    display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+
+  .frame {
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 40%, #142036 0%, #0a1120 55%, #050912 100%);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .frame::before {
+    content: 'SPAN · INSTALLATION SCOPE OF WORK · DWG T-001';
+    position: absolute;
+    top: 12px; left: 16px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--solar-cyan);
+    font-weight: 700;
+    z-index: 5;
+    opacity: 0.7;
+  }
+
+  .wave-area {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1700 / 800;
+    min-height: 640px;
+  }
+
+  svg.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.18;
+  }
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  svg.wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 2;
+  }
+
+  .callout {
+    position: absolute;
+    width: 240px;
+    transform: translateX(-50%);
+    background: rgba(10, 16, 26, 0.96);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--phase-color, var(--hi-vis));
+    border-radius: 8px;
+    padding: 10px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+    z-index: 4;
+    backdrop-filter: blur(4px);
+  }
+  .callout.show { opacity: 1; pointer-events: auto; }
+  .callout.above { bottom: calc(100% - var(--anchor-y, 50%)); margin-bottom: 14px; transform: translate(-50%, 8px); }
+  .callout.below { top: var(--anchor-y, 50%); margin-top: 14px; transform: translate(-50%, -8px); }
+  .callout.show.above, .callout.show.below { transform: translate(-50%, 0); }
+  .callout-head {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--phase-color, var(--hi-vis));
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .callout-head .ph-num { color: var(--text-dim); font-size: 10px; }
+  .callout ul { list-style: none; counter-reset: step; }
+  .callout li {
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text);
+    padding: 6px 0 6px 28px;
+    position: relative;
+    border-top: 1px dashed rgba(255, 255, 255, 0.06);
+    counter-increment: step;
+    opacity: 0.18;
+    transform: translateX(-4px);
+    transition: opacity 0.5s ease, transform 0.5s ease, background 0.4s ease, padding 0.3s ease;
+  }
+  .callout li.revealed { opacity: 1; transform: translateX(0); }
+  .callout li.current {
+    background: rgba(255, 225, 0, 0.08);
+    border-radius: 4px;
+    margin: 0 -6px;
+    padding-left: 34px;
+    padding-right: 6px;
+    box-shadow: inset 3px 0 0 #ffe100;
+  }
+  .callout li:first-child { border-top: none; }
+  .callout li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 6px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--phase-color, var(--hi-vis));
+    color: #0a0e14;
+    font-size: 10px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 18px;
+  }
+  .callout li .role-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
+    margin-top: 2px;
+    text-transform: uppercase;
+    margin-left: 2px;
+  }
+  .callout li .role-tag.ec { color: #ffe100; }
+  .callout li .role-tag.ss { color: var(--safety-orange); }
+  .callout li .role-tag.ho { color: #22d3ee; }
+  .callout li .role-tag.shared { color: var(--hi-vis); }
+  .callout li .item-note {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-top: 5px;
+    line-height: 1.35;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.06);
+  }
+
+  .tick-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    fill: var(--text-dim);
+    transition: fill 0.4s ease;
+  }
+  .tick-label.active { fill: var(--text); }
+
+  .action-pt {
+    opacity: 0;
+    transform-origin: center;
+    transform-box: fill-box;
+    transition: opacity 0.4s ease;
+  }
+  .action-pt.show { opacity: 1; }
+
+  .feeder-flag {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .feeder-flag.show {
+    opacity: 1;
+    animation: criticalPulse 1.6s ease-in-out infinite;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    border-top: 3px solid var(--hi-vis);
+  }
+  button {
+    background: var(--hi-vis);
+    color: #0a0e14;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  button:hover { background: #fff200; transform: translateY(-1px); }
+  button.ghost {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+  }
+  button.ghost:hover { background: var(--panel-2); color: var(--text); border-color: var(--hi-vis); }
+  .progress {
+    flex: 1;
+    height: 8px;
+    background: var(--panel-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--c-proc), var(--c-trench), var(--c-frame), var(--c-rough), var(--c-trim), var(--c-hot), var(--c-final));
+    width: 0%;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 12px rgba(255, 225, 0, 0.5);
+  }
+  .step-pill {
+    font-size: 11px;
+    color: var(--text-dim);
+    min-width: 100px;
+    text-align: right;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .step-pill .num { color: var(--hi-vis); font-size: 13px; }
+  .phase-dots { display: flex; gap: 8px; }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.active { transform: scale(1.4); border-color: currentColor; box-shadow: 0 0 12px currentColor; }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+  .marker-pulse { animation: pulse 1.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+  .seg.live { stroke-dasharray: 12 8; animation: flow 1.2s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+
+  @keyframes arc {
+    0% { opacity: 0; stroke-dashoffset: 30; }
+    20% { opacity: 1; }
+    60% { opacity: 1; stroke-dashoffset: 0; }
+    100% { opacity: 0; stroke-dashoffset: -10; }
+  }
+  .arc { stroke-dasharray: 4 3; opacity: 0; }
+  .house-active .arc { animation: arc 0.9s linear infinite; }
+  .house-active .arc:nth-child(2) { animation-delay: 0.15s; }
+  .house-active .arc:nth-child(3) { animation-delay: 0.3s; }
+  .house-active .arc:nth-child(4) { animation-delay: 0.45s; }
+
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.4)) drop-shadow(0 0 22px rgba(255, 225, 0, 0.25)); }
+    50% { filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.75)) drop-shadow(0 0 36px rgba(255, 225, 0, 0.55)); }
+  }
+  .house-active .house-body { animation: glow 1.7s ease-in-out infinite; }
+
+  .energized-tag {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .house-active .energized-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  #serviceWire {
+    transition: opacity 0.5s ease;
+    filter: drop-shadow(0 0 6px rgba(255, 225, 0, 0.85));
+  }
+  .energized-link #serviceWire {
+    opacity: 1;
+    stroke-dasharray: 6 4;
+    animation: serviceFlow 0.9s linear infinite;
+  }
+  @keyframes serviceFlow { to { stroke-dashoffset: -10; } }
+
+  @keyframes flagWave {
+    0%, 100% { transform: skewY(-1.2deg); }
+    50% { transform: skewY(1.2deg); }
+  }
+  .flag-cloth { animation: flagWave 2.5s ease-in-out infinite; transform-origin: 0 0; }
+
+  @keyframes criticalPulse {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 225, 0, 0.6)) drop-shadow(0 0 18px rgba(255, 140, 26, 0.4)); }
+    50% { filter: drop-shadow(0 0 18px rgba(255, 225, 0, 1)) drop-shadow(0 0 32px rgba(255, 140, 26, 0.8)); }
+  }
+  @keyframes criticalBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  .crit-badge { animation: criticalBlink 1.2s ease-in-out infinite; }
+</style>
 </head>
 <body>
-<h1 style="margin: 0.0px 0.0px 0.0px 0.0px; font: 26.0px '.SF NS'; color: #f2f2f1; -webkit-text-stroke: #f2f2f1"><span class="s1"><b>SPAN INSTALLATION </b></span><span class="s2"><b>SCOPE OF WORK</b><b></b></span></h1>
-<p class="p2"><span class="s1"><b>FOR RESIDENTIAL NEW CONSTRUCTION</b></span></p>
-<p class="p3"><span class="s1">PROCUREMENT → TRENCH → FRAME → ROUGH → TRIM → HOT CHECK → FINAL / COE</span></p>
-<p class="p4"><span class="s1"><b></b></span><br></p>
-<p class="p5"><span class="s3"><b>ELECTRICAL CONTRACTOR</b><b></b></span></p>
-<p class="p4"><span class="s1"><b></b></span><br></p>
-<p class="p5"><span class="s3"><b>SOLAR &amp; STORAGE INSTALLER</b><b></b></span></p>
-<p class="p4"><span class="s1"><b></b></span><br></p>
-<p class="p5"><span class="s3"><b>HOMEOWNER / LOW-VOLTAGE</b><b></b></span></p>
-<p class="p6"><span class="s1">SPAN</span></p>
-<p class="p6"><span class="s1">BAT</span></p>
-<p class="p6"><span class="s1">EV</span></p>
-<p class="p6"><span class="s1">42'-0"</span></p>
-<p class="p6"><span class="s1">42'-0"</span></p>
-<p class="p6"><span class="s1">28'-0"</span></p>
-<p class="p6"><span class="s1">FRONT ELEVATION — A1.1</span></p>
-<p class="p6"><span class="s1">SCALE: 1/4" = 1'-0"</span></p>
-<p class="p6"><span class="s1">N</span></p>
-<p class="p4"><span class="s1"></span><br></p>
-<p class="p7"><span class="s1"><b>SPAN</b></span></p>
-<p class="p8"><span class="s1"><b>+/-</b></span></p>
-<p class="p9"><span class="s1"><b>PROCUREMENT</b></span></p>
-<p class="p9"><span class="s1"><b>TRENCH</b></span></p>
-<p class="p9"><span class="s1"><b>FRAME</b></span></p>
-<p class="p9"><span class="s1"><b>ROUGH</b></span></p>
-<p class="p9"><span class="s1"><b>TRIM</b></span></p>
-<p class="p9"><span class="s1"><b>HOT CHECK</b></span></p>
-<p class="p9"><span class="s1"><b>FINAL / COE</b></span></p>
-<p class="p9"><span class="s1"><b>START</b></span></p>
-<p class="p10"><span class="s1"><b>!</b></span></p>
-<p class="p11"><span class="s1"><b>CRITICAL HANDOFF</b></span></p>
-<p class="p9"><span class="s1"><b>COORDINATION</b></span></p>
-<p class="p10"><span class="s1"><b>METER → MID → SPAN</b></span></p>
-<p class="p12"><span class="s1"><b>FEEDERS BETWEEN PHAS.<span class="Apple-converted-space">    </span>ES</b></span></p>
-<p class="p10"><span class="s1"><b>+</b></span></p>
-<p class="p9"><span class="s1"><b>FEEDERS INSTALLED</b></span></p>
-<p class="p13"><span class="s1">BAT</span></p>
-<p class="p13"><span class="s1">PV</span></p>
-<p class="p11"><span class="s1"><b>ENERGIZED</b></span></p>
-<p class="p14"><span class="s4">⟲</span><span class="s5"><b> RESTART</b><b></b></span></p>
-<p class="p14"><span class="s5"><b>‹ BACK</b><b></b></span></p>
-<p class="p15"><span class="s1"><b>PLAY ▶</b></span></p>
-<p class="p14"><span class="s5"><b>NEXT ›</b><b></b></span></p>
-<p class="p4"><span class="s1"></span><br></p>
-<p class="p16"><span class="s6"><b>0</b></span><span class="s5"><b> / 6</b><b></b></span></p>
+<div class="stage">
+  <header>
+    <div>
+      <h1>SPAN INSTALLATION <span class="accent">SCOPE OF WORK</span></h1>
+      <div class="title-2">FOR RESIDENTIAL NEW CONSTRUCTION</div>
+      <div class="subtitle">Procurement → Trench → Frame → Rough → Trim → Hot Check → Final / COE</div>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ec-badge"/></svg></span>
+        Electrical Contractor
+      </div>
+      <div class="legend-item">
+        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ss-badge"/></svg></span>
+        Solar &amp; Storage Installer
+      </div>
+      <div class="legend-item">
+        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ho-badge"/></svg></span>
+        Homeowner / Low-Voltage
+      </div>
+    </div>
+  </header>
+
+  <div class="frame">
+    <div class="wave-area" id="waveArea">
+
+      <!-- Background: faint blueprint home elevation watermark -->
+      <svg class="bg" viewBox="0 0 1700 800" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyTone" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#162844" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1700" height="800" fill="url(#skyTone)"/>
+
+        <g stroke="#22d3ee" stroke-width="0.7" fill="none" opacity="0.55">
+          <rect x="22" y="22" width="1656" height="756"/>
+          <line x1="22" y1="50" x2="1678" y2="50"/>
+          <line x1="22" y1="750" x2="1678" y2="750"/>
+        </g>
+
+        <g stroke="#22d3ee" stroke-width="1.3" fill="none" opacity="0.85" transform="translate(430, 140)">
+          <line x1="0" y1="500" x2="840" y2="500" stroke-width="2"/>
+          <rect x="20" y="280" width="800" height="220"/>
+          <rect x="120" y="120" width="640" height="160"/>
+          <line x1="100" y1="120" x2="780" y2="120" stroke-width="2"/>
+          <rect x="500" y="80" width="240" height="40"/>
+          <rect x="160" y="150" width="560" height="100"/>
+          <line x1="280" y1="150" x2="280" y2="250"/>
+          <line x1="400" y1="150" x2="400" y2="250"/>
+          <line x1="520" y1="150" x2="520" y2="250"/>
+          <line x1="640" y1="150" x2="640" y2="250"/>
+          <line x1="40" y1="280" x2="40" y2="500"/>
+          <line x1="60" y1="280" x2="60" y2="500"/>
+          <line x1="80" y1="280" x2="80" y2="500"/>
+          <line x1="100" y1="280" x2="100" y2="500"/>
+          <rect x="380" y="370" width="80" height="130"/>
+          <rect x="490" y="320" width="180" height="180"/>
+          <line x1="580" y1="320" x2="580" y2="500"/>
+          <line x1="490" y1="410" x2="670" y2="410"/>
+          <rect x="690" y="350" width="130" height="150"/>
+          <line x1="690" y1="380" x2="820" y2="380"/>
+          <line x1="690" y1="410" x2="820" y2="410"/>
+          <line x1="690" y1="440" x2="820" y2="440"/>
+          <line x1="690" y1="470" x2="820" y2="470"/>
+          <g stroke-width="0.9">
+            <rect x="510" y="84" width="220" height="32"/>
+            <line x1="566" y1="84" x2="566" y2="116"/>
+            <line x1="620" y1="84" x2="620" y2="116"/>
+            <line x1="674" y1="84" x2="674" y2="116"/>
+            <line x1="510" y1="100" x2="730" y2="100"/>
+          </g>
+        </g>
+
+        <g transform="translate(60, 720)" stroke="#22d3ee" stroke-width="0.8" fill="none" opacity="0.8">
+          <circle r="14"/>
+          <polygon points="0,-12 4,4 0,1 -4,4" fill="#22d3ee"/>
+          <text x="0" y="-18" font-size="9" fill="#22d3ee" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">N</text>
+        </g>
+      </svg>
+
+      <div class="grid-overlay"></div>
+
+      <!-- WAVE / TIMELINE -->
+      <svg class="wave" viewBox="0 0 1700 800" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="timelineGrad" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0%" stop-color="#ffe100" stop-opacity="0.25"/>
+            <stop offset="50%" stop-color="#ffe100" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.7"/>
+          </linearGradient>
+          <filter id="markerGlow">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="segGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+
+          <symbol id="ec-badge" viewBox="-20 -20 40 40">
+            <circle r="18" fill="#0a0e14" stroke="#ffe100" stroke-width="1.5"/>
+            <path d="M -11 4 Q -11 -10 0 -11 Q 11 -10 11 4 Z" fill="#ffffff" stroke="#0a0e14" stroke-width="1.2"/>
+            <path d="M -14 4 L 14 4 L 12 7 L -12 7 Z" fill="#ffffff" stroke="#0a0e14" stroke-width="1.2"/>
+            <line x1="0" y1="-11" x2="0" y2="4" stroke="#0a0e14" stroke-width="0.8" opacity="0.4"/>
+            <polygon points="2,-9 -4,0 -1,0 -3,7 4,-2 1,-2 3,-9" fill="#0a0e14"/>
+          </symbol>
+
+          <symbol id="ss-badge" viewBox="-20 -20 40 40">
+            <polygon points="0,-18 3.5,-13 8,-15.5 7,-9.5 13,-11 10.5,-6 16,-4 11,-1 18,2 11.5,3 15.5,8 9.5,7 11,13 6,10 5.5,16 1,11 -1,17 -4.5,11.5 -8,16 -8.5,10 -13.5,12.5 -11,7 -16.5,6 -11,2 -16,-3 -10,-4 -13,-9.5 -7,-8 -8.5,-13.5 -3.5,-11"
+                     fill="#ff8c1a" stroke="#0a0e14" stroke-width="0.5"/>
+            <circle r="9" fill="#ffffff"/>
+            <rect x="-2" y="-7.5" width="4" height="1.5" fill="#0a0e14"/>
+            <rect x="-4.5" y="-6" width="9" height="11" fill="#0a0e14" rx="0.6"/>
+            <rect x="-3.3" y="-4.6" width="6.6" height="1.6" fill="#ff8c1a"/>
+            <rect x="-3.3" y="-2.4" width="6.6" height="1.6" fill="#ff8c1a"/>
+            <rect x="-3.3" y="-0.2" width="6.6" height="1.6" fill="#ff8c1a"/>
+            <rect x="-3.3" y="2" width="6.6" height="1.6" fill="#ff8c1a"/>
+          </symbol>
+
+          <symbol id="ho-badge" viewBox="-20 -20 40 40">
+            <circle r="18" fill="#0a0e14" stroke="#22d3ee" stroke-width="1.5"/>
+            <rect x="-6.5" y="-11" width="13" height="22" rx="2" fill="#1a2334" stroke="#22d3ee" stroke-width="1.2"/>
+            <rect x="-5" y="-9" width="10" height="16" fill="#0a0e14"/>
+            <line x1="-1.5" y1="-10" x2="1.5" y2="-10" stroke="#22d3ee" stroke-width="0.6"/>
+            <circle cx="0" cy="9" r="0.9" fill="#22d3ee"/>
+            <text x="0" y="-3.5" text-anchor="middle" font-size="3.5" font-weight="900" fill="#ffe100" letter-spacing="0.4" font-family="ui-monospace, Menlo, monospace">SPAN</text>
+            <rect x="-3.5" y="-1" width="7" height="1.4" fill="#22d3ee" opacity="0.85"/>
+            <rect x="-3.5" y="1.4" width="7" height="1.4" fill="#22d3ee" opacity="0.6"/>
+            <rect x="-3.5" y="3.8" width="7" height="1.4" fill="#22d3ee" opacity="0.4"/>
+          </symbol>
+        </defs>
+
+        <!-- Timeline backbone -->
+        <line x1="20" y1="400" x2="1580" y2="400" stroke="#2a3344" stroke-width="2"/>
+        <line x1="20" y1="400" x2="1580" y2="400" stroke="url(#timelineGrad)" stroke-width="4" opacity="0.9"/>
+        <!-- Live progress: fills from start to current marker x as journey advances -->
+        <line id="timelineProgress" x1="20" y1="400" x2="20" y2="400" stroke="#ffe100" stroke-width="6" opacity="0.95" stroke-linecap="round" filter="url(#segGlow)"/>
+
+        <!-- Phase tick rectangles -->
+        <rect class="tick-rect" id="tick-0" x="20" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-1" x="220" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-2" x="420" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-3" x="620" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-4" x="820" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-5" x="1020" y="396" width="200" height="8" fill="#2a3344"/>
+        <rect class="tick-rect" id="tick-6" x="1220" y="396" width="200" height="8" fill="#2a3344"/>
+
+        <!-- Tick separators -->
+        <g stroke="#3a455a" stroke-width="1">
+          <line x1="20" y1="390" x2="20" y2="410"/>
+          <line x1="220" y1="390" x2="220" y2="410"/>
+          <line x1="420" y1="390" x2="420" y2="410"/>
+          <line x1="620" y1="390" x2="620" y2="410"/>
+          <line x1="820" y1="390" x2="820" y2="410"/>
+          <line x1="1020" y1="390" x2="1020" y2="410"/>
+          <line x1="1220" y1="390" x2="1220" y2="410"/>
+          <line x1="1420" y1="390" x2="1420" y2="410"/>
+        </g>
+
+        <!-- Phase labels -->
+        <text class="tick-label" id="lbl-0" x="120" y="428" text-anchor="middle">PROCUREMENT</text>
+        <text class="tick-label" id="lbl-1" x="320" y="428" text-anchor="middle">TRENCH</text>
+        <text class="tick-label" id="lbl-2" x="520" y="428" text-anchor="middle">FRAME</text>
+        <text class="tick-label" id="lbl-3" x="720" y="428" text-anchor="middle">ROUGH</text>
+        <text class="tick-label" id="lbl-4" x="920" y="428" text-anchor="middle">TRIM</text>
+        <text class="tick-label" id="lbl-5" x="1120" y="428" text-anchor="middle">HOT CHECK</text>
+        <text class="tick-label" id="lbl-6" x="1320" y="428" text-anchor="middle">FINAL / COE</text>
+
+        <!-- START tag -->
+        <g>
+          <rect x="0" y="376" width="48" height="22" fill="#ffe100" rx="3"/>
+          <text x="24" y="392" text-anchor="middle" font-size="11" font-weight="800" fill="#0a0e14" letter-spacing="1">START</text>
+        </g>
+
+        <!-- WAVE SEGMENTS (procurement is trough first; alternates from there) -->
+        <path class="seg" id="seg-0" d="M 20 400 Q 120 580 220 400" fill="none" stroke="#0cb560" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-1" d="M 220 400 Q 320 220 420 400" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-2" d="M 420 400 Q 520 580 620 400" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-3" d="M 620 400 Q 720 220 820 400" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-4" d="M 820 400 Q 920 580 1020 400" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-5" d="M 1020 400 Q 1120 220 1220 400" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-6" d="M 1220 400 Q 1320 580 1420 400" fill="none" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <!-- Service drop from end of timeline to home's SPAN panel -->
+        <line id="runout" x1="1420" y1="400" x2="1438" y2="392" stroke="#3a455a" stroke-width="3"/>
+        <path id="serviceWire" d="M 1420 400 L 1434 392 L 1438 380" stroke="#ffe100" stroke-width="2.5" fill="none" opacity="0" stroke-linecap="round"/>
+
+        <!-- Action point group -->
+        <g id="action-points"></g>
+
+        <!-- FEEDERS critical handoff flag (between ROUGH and TRIM, x=820) -->
+        <g class="feeder-flag" id="feederFlag" transform="translate(820, 400)">
+          <g class="crit-badge" transform="translate(0, -150)">
+            <polygon points="0,-12 14,12 -14,12" fill="#ff8c1a" stroke="#0a0e14" stroke-width="1.5"/>
+            <text x="0" y="8" text-anchor="middle" font-size="13" font-weight="900" fill="#0a0e14">!</text>
+            <text x="0" y="26" text-anchor="middle" font-size="9" font-weight="900" fill="#ff8c1a" letter-spacing="2.5">CRITICAL HANDOFF</text>
+          </g>
+          <line x1="0" y1="0" x2="0" y2="-115" stroke="#ffe100" stroke-width="3"/>
+          <circle cx="0" cy="-115" r="5" fill="#ffe100" stroke="#0a0e14" stroke-width="1"/>
+          <g class="flag-cloth">
+            <polygon points="0,-115 175,-115 160,-92 175,-69 0,-69" fill="#ffe100" stroke="#0a0e14" stroke-width="2"/>
+            <polygon points="0,-115 175,-115 160,-92 175,-69 0,-69" fill="none" stroke="#ff8c1a" stroke-width="1.5" transform="scale(0.96) translate(3, -2)" opacity="0.7"/>
+            <text x="10" y="-101" font-size="11" font-weight="900" fill="#0a0e14" letter-spacing="2.5">COORDINATION</text>
+            <line x1="10" y1="-96" x2="155" y2="-96" stroke="#0a0e14" stroke-width="0.8"/>
+            <text x="10" y="-83" font-size="13" font-weight="900" fill="#0a0e14" letter-spacing="0.8">METER → MID → SPAN</text>
+            <text x="10" y="-72" font-size="8.5" font-weight="700" fill="#0a0e14" letter-spacing="0.6" opacity="0.75">FEEDERS BETWEEN PHASES</text>
+          </g>
+          <g transform="translate(-26, 32)">
+            <circle r="22" fill="#0a0e14" stroke="#ffe100" stroke-width="2"/>
+            <use href="#ec-badge" width="36" height="36" x="-18" y="-18"/>
+          </g>
+          <g transform="translate(0, 32)">
+            <circle r="9" fill="#ff8c1a" stroke="#0a0e14" stroke-width="1.5"/>
+            <text x="0" y="4" text-anchor="middle" font-size="13" font-weight="900" fill="#0a0e14">+</text>
+          </g>
+          <g transform="translate(26, 32)">
+            <circle r="22" fill="#0a0e14" stroke="#ff8c1a" stroke-width="2"/>
+            <use href="#ss-badge" width="36" height="36" x="-18" y="-18"/>
+          </g>
+          <g transform="translate(0, 70)">
+            <rect x="-90" y="-10" width="180" height="22" fill="#0a0e14" stroke="#ffe100" stroke-width="1.5" rx="2"/>
+            <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="900" fill="#ffe100" letter-spacing="2">FEEDERS INSTALLED</text>
+          </g>
+        </g>
+
+        <!-- Marker -->
+        <g class="marker-pulse">
+          <circle id="markerHalo" cx="20" cy="400" r="20" fill="#ffe100" opacity="0.18"/>
+          <circle id="marker" cx="20" cy="400" r="10" fill="#ffe100" stroke="#fff" stroke-width="2" filter="url(#markerGlow)"/>
+        </g>
+
+        <!-- Destination home — modern blueprint elevation, energizes at last step -->
+        <g id="house" transform="translate(1432, 240)">
+          <path class="arc" d="M -10 60 Q -35 90 -5 130" stroke="#ffe100" stroke-width="2.5" fill="none"/>
+          <path class="arc" d="M 195 60 Q 225 100 190 140" stroke="#22d3ee" stroke-width="2.5" fill="none"/>
+          <path class="arc" d="M 50 -25 Q 95 -50 140 -25" stroke="#ffe100" stroke-width="2.5" fill="none"/>
+          <path class="arc" d="M 95 -45 Q 100 -65 100 -55" stroke="#22d3ee" stroke-width="2.5" fill="none"/>
+
+          <g class="house-body" stroke="#22d3ee" fill="none" stroke-width="1.6">
+            <rect x="0" y="40" width="190" height="160" fill="#0a1120" opacity="0.7" stroke="none"/>
+            <rect x="0" y="100" width="190" height="100"/>
+            <rect x="20" y="40" width="155" height="60"/>
+            <rect x="100" y="20" width="55" height="20"/>
+            <line x1="-5" y1="40" x2="180" y2="40" stroke-width="2.2"/>
+            <rect x="30" y="50" width="135" height="40"/>
+            <line x1="65" y1="50" x2="65" y2="90"/>
+            <line x1="100" y1="50" x2="100" y2="90"/>
+            <line x1="135" y1="50" x2="135" y2="90"/>
+            <rect x="80" y="135" width="22" height="65" fill="#0a0e14"/>
+            <line x1="91" y1="135" x2="91" y2="200" stroke-dasharray="2 2" opacity="0.5"/>
+            <rect x="115" y="115" width="55" height="60" fill="#ffe100" opacity="0.15" stroke="#22d3ee"/>
+            <line x1="142" y1="115" x2="142" y2="175"/>
+            <line x1="115" y1="145" x2="170" y2="145"/>
+            <line x1="20" y1="100" x2="20" y2="200"/>
+            <line x1="35" y1="100" x2="35" y2="200"/>
+            <line x1="50" y1="100" x2="50" y2="200"/>
+            <line x1="65" y1="100" x2="65" y2="200"/>
+            <rect x="105" y="22" width="48" height="14" fill="#0a0e14" stroke="#22d3ee" stroke-width="0.8"/>
+            <line x1="121" y1="22" x2="121" y2="36" stroke="#22d3ee" stroke-width="0.6"/>
+            <line x1="137" y1="22" x2="137" y2="36" stroke="#22d3ee" stroke-width="0.6"/>
+            <line x1="105" y1="29" x2="153" y2="29" stroke="#22d3ee" stroke-width="0.6"/>
+            <rect x="6" y="118" width="10" height="22" fill="#0a0e14" stroke="#ffe100" stroke-width="1.2"/>
+            <rect x="7.5" y="121" width="7" height="1.6" fill="#ffe100"/>
+            <rect x="7.5" y="124" width="7" height="1.6" fill="#ffe100" opacity="0.7"/>
+            <rect x="7.5" y="127" width="7" height="1.6" fill="#ffe100" opacity="0.5"/>
+            <rect x="7.5" y="130" width="7" height="1.6" fill="#ffe100" opacity="0.7"/>
+            <rect x="7.5" y="133" width="7" height="1.6" fill="#ffe100"/>
+            <rect x="7.5" y="136" width="7" height="1.6" fill="#ffe100" opacity="0.6"/>
+            <rect x="172" y="155" width="16" height="40" fill="#0a0e14" stroke="#22d3ee" stroke-width="1"/>
+            <rect x="174" y="158" width="12" height="3" fill="#22d3ee" opacity="0.8"/>
+            <rect x="174" y="164" width="12" height="3" fill="#22d3ee" opacity="0.6"/>
+            <rect x="174" y="170" width="12" height="3" fill="#22d3ee" opacity="0.8"/>
+            <rect x="174" y="176" width="12" height="3" fill="#22d3ee" opacity="0.6"/>
+            <line x1="-15" y1="200" x2="205" y2="200" stroke="#22d3ee" stroke-width="2.2"/>
+            <g font-family="ui-monospace, Menlo, monospace" font-size="7" fill="#22d3ee" letter-spacing="0.6">
+              <text x="200" y="178" text-anchor="start">BAT</text>
+              <line x1="188" y1="175" x2="200" y2="175" stroke="#22d3ee" stroke-width="0.6" stroke-dasharray="1.5 1.5"/>
+              <text x="129" y="14" text-anchor="middle">PV</text>
+              <line x1="129" y1="16" x2="129" y2="22" stroke="#22d3ee" stroke-width="0.6" stroke-dasharray="1.5 1.5"/>
+            </g>
+            <g class="energized-tag" transform="translate(60, 215)">
+              <rect x="0" y="0" width="70" height="16" fill="#ffe100"/>
+              <text x="35" y="11" text-anchor="middle" font-size="9" font-weight="900" fill="#0a0e14" letter-spacing="1.5">ENERGIZED</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="restartBtn" class="ghost">⟲ Restart</button>
+    <button id="prevBtn" class="ghost">‹ Back</button>
+    <button id="playBtn">Play ▶</button>
+    <button id="nextBtn" class="ghost">Next ›</button>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="phase-dots" id="phaseDots"></div>
+    <div class="step-pill" id="stepPill"><span class="num">0</span> / 0</div>
+  </div>
+</div>
+
+<script>
+const phases = [
+  { name: "PROCUREMENT", color: "#0cb560", anchorAbove: false,
+    items: [
+      { role: "shared", text: "Responsible party places order for SPAN Panel",
+        note: "(could be Electrician, Builder, or Solar provider)" }
+    ] },
+  { name: "TRENCH", color: "#c2410c", anchorAbove: true,
+    items: [
+      { role: "ec", text: "Install Service Equipment" }
+    ] },
+  { name: "FRAME", color: "#f97316", anchorAbove: false,
+    items: [
+      { role: "ss", text: "Blocking in wall for Battery", note: "(if applicable)" },
+      { role: "ec", text: "Install SPAN Panel" }
+    ] },
+  { name: "ROUGH", color: "#facc15", anchorAbove: true,
+    items: [
+      { role: "ec", text: "Rough Electrical" },
+      { role: "ss", text: "Low Voltage rough: SPAN → MID / Battery" },
+      { role: "ec", text: "Low Voltage rough: SPAN → future router" },
+      { role: "ec", text: "Low Voltage rough: SPAN → EV charger" }
+    ] },
+  { name: "TRIM", color: "#94a3b8", anchorAbove: false,
+    items: [
+      { role: "ec", text: "Trim and finish electrical makeup" },
+      { role: "ss", text: "Battery and MID install" }
+    ] },
+  { name: "HOT CHECK", color: "#ef4444", anchorAbove: true,
+    items: [
+      { role: "ec", text: "Commission SPAN as 'Panel Only'" },
+      { role: "ss", text: "Connect Low Voltage: SPAN → MID / Battery" },
+      { role: "ss", text: "Commission Solar &amp; Storage equipment" },
+      { role: "ss", text: "Add hardware in Installer App" }
+    ] },
+  { name: "FINAL / COE", color: "#06b6d4", anchorAbove: false,
+    items: [
+      { role: "ec", text: "Printed breaker schedule in clear sleeve" },
+      { role: "ho", text: "Connect SPAN to home router (HO or LV)" },
+      { role: "ho", text: "SPAN Home App → Claim My Panel" }
+    ] }
+];
+
+const roleLabel = {
+  ec: "ELECTRICAL",
+  ss: "SOLAR & STORAGE",
+  ho: "HOMEOWNER",
+  shared: "EC + S&S COORDINATION"
+};
+
+// ---- Build phase dots ----
+const dotsEl = document.getElementById('phaseDots');
+phases.forEach((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot';
+  d.style.color = p.color;
+  d.style.background = p.color;
+  d.style.opacity = 0.4;
+  d.title = p.name;
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
+
+// ---- Wave segments ----
+const segments = [];
+for (let i = 0; i < 7; i++) segments.push(document.getElementById('seg-' + i));
+const timelineProgress = document.getElementById('timelineProgress');
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const apGroup = document.getElementById('action-points');
+const actionPoints = [];
+
+function placeActionPoints() {
+  apGroup.innerHTML = '';
+  actionPoints.length = 0;
+  phases.forEach((phase, pIdx) => {
+    const seg = segments[pIdx];
+    const len = seg.getTotalLength();
+    const n = phase.items.length;
+    const padding = 0.16;
+    phase.items.forEach((item, iIdx) => {
+      const t = n === 1 ? 0.5 : padding + (iIdx / (n - 1)) * (1 - 2 * padding);
+      const pt = seg.getPointAtLength(len * t);
+      const g = document.createElementNS(SVG_NS, 'g');
+      g.classList.add('action-pt');
+      g.setAttribute('transform', `translate(${pt.x}, ${pt.y})`);
+
+      const dir = phase.anchorAbove ? -1 : 1;
+      const pinLen = 16;
+      const line = document.createElementNS(SVG_NS, 'line');
+      line.setAttribute('x1', 0); line.setAttribute('y1', 0);
+      line.setAttribute('x2', 0); line.setAttribute('y2', dir * pinLen);
+      line.setAttribute('stroke', '#3a455a');
+      line.setAttribute('stroke-width', '1.2');
+      line.setAttribute('stroke-dasharray', '2 3');
+      g.appendChild(line);
+
+      const chip = document.createElementNS(SVG_NS, 'g');
+      chip.setAttribute('transform', `translate(0, ${dir * (pinLen + 9)})`);
+      const chipBg = document.createElementNS(SVG_NS, 'circle');
+      chipBg.setAttribute('r', 9);
+      chipBg.setAttribute('fill', phase.color);
+      chipBg.setAttribute('stroke', '#0a0e14');
+      chipBg.setAttribute('stroke-width', '1.5');
+      chip.appendChild(chipBg);
+      const chipText = document.createElementNS(SVG_NS, 'text');
+      chipText.setAttribute('text-anchor', 'middle');
+      chipText.setAttribute('y', '3');
+      chipText.setAttribute('font-size', '10');
+      chipText.setAttribute('font-weight', '900');
+      chipText.setAttribute('fill', '#0a0e14');
+      chipText.textContent = (iIdx + 1);
+      chip.appendChild(chipText);
+      g.appendChild(chip);
+
+      // Role badge ON the curve (BIGGER for jobsite legibility)
+      if (item.role === 'shared') {
+        const ecUse = document.createElementNS(SVG_NS, 'use');
+        ecUse.setAttribute('href', '#ec-badge');
+        ecUse.setAttribute('width', '28'); ecUse.setAttribute('height', '28');
+        ecUse.setAttribute('x', '-26'); ecUse.setAttribute('y', '-14');
+        g.appendChild(ecUse);
+        const ssUse = document.createElementNS(SVG_NS, 'use');
+        ssUse.setAttribute('href', '#ss-badge');
+        ssUse.setAttribute('width', '28'); ssUse.setAttribute('height', '28');
+        ssUse.setAttribute('x', '-2'); ssUse.setAttribute('y', '-14');
+        g.appendChild(ssUse);
+      } else {
+        const useEl = document.createElementNS(SVG_NS, 'use');
+        const sym = item.role === 'ec' ? '#ec-badge' : item.role === 'ss' ? '#ss-badge' : '#ho-badge';
+        useEl.setAttribute('href', sym);
+        useEl.setAttribute('width', '34');
+        useEl.setAttribute('height', '34');
+        useEl.setAttribute('x', '-17');
+        useEl.setAttribute('y', '-17');
+        g.appendChild(useEl);
+      }
+
+      apGroup.appendChild(g);
+      actionPoints.push({ phase: pIdx, idx: iIdx, gEl: g });
+    });
+  });
+}
+
+// ---- Build callouts ----
+const waveAreaEl = document.getElementById('waveArea');
+function buildCallouts() {
+  document.querySelectorAll('.callout').forEach(c => c.remove());
+  phases.forEach((phase, i) => {
+    const seg = segments[i];
+    const len = seg.getTotalLength();
+    const apex = seg.getPointAtLength(len * 0.5);
+    const xPct = (apex.x / 1700) * 100;
+    const yPct = (apex.y / 800) * 100;
+    const el = document.createElement('div');
+    el.className = 'callout ' + (phase.anchorAbove ? 'above' : 'below');
+    el.id = 'cal-' + i;
+    el.style.left = xPct + '%';
+    el.style.setProperty('--anchor-y', yPct + '%');
+    el.style.setProperty('--phase-color', phase.color);
+    let html = `<div class="callout-head"><span>${phase.name}</span><span class="ph-num">PH ${String(i).padStart(2, '0')}</span></div><ul>`;
+    phase.items.forEach(it => {
+      const noteHtml = it.note ? `<div class="item-note">${it.note}</div>` : '';
+      html += `<li>${it.text}<span class="role-tag ${it.role}">· ${roleLabel[it.role]}</span>${noteHtml}</li>`;
+    });
+    html += '</ul>';
+    el.innerHTML = html;
+    waveAreaEl.appendChild(el);
+  });
+}
+
+// ---- Build flat list of stops (every action item + FEEDERS milestone) ----
+const stops = [];
+phases.forEach((phase, pIdx) => {
+  const n = phase.items.length;
+  const padding = 0.16;
+  phase.items.forEach((item, iIdx) => {
+    const t = n === 1 ? 0.5 : padding + (iIdx / (n - 1)) * (1 - 2 * padding);
+    stops.push({ type: 'item', segIdx: pIdx, t, phase: pIdx, itemIdx: iIdx });
+  });
+  // FEEDERS coordination at end of ROUGH (idx 3)
+  if (pIdx === 3) {
+    stops.push({ type: 'feeders', segIdx: 3, t: 1.0, phase: 3, itemIdx: null });
+  }
+});
+
+const marker = document.getElementById('marker');
+const markerHalo = document.getElementById('markerHalo');
+const houseEl = document.getElementById('house');
+const feederFlag = document.getElementById('feederFlag');
+const progressFill = document.getElementById('progressFill');
+const stepPill = document.getElementById('stepPill');
+
+let currentStop = -1;
+let playing = false;
+
+function setMarkerOnSegment(segIdx, t) {
+  const seg = segments[segIdx];
+  const len = seg.getTotalLength();
+  const pt = seg.getPointAtLength(len * t);
+  marker.setAttribute('cx', pt.x);
+  marker.setAttribute('cy', pt.y);
+  markerHalo.setAttribute('cx', pt.x);
+  markerHalo.setAttribute('cy', pt.y);
+  if (timelineProgress) timelineProgress.setAttribute('x2', pt.x);
+}
+
+function highlightPhase(phaseIdx) {
+  segments.forEach((s, i) => {
+    s.style.opacity = i <= phaseIdx ? 1 : 0.2;
+    s.style.strokeWidth = i === phaseIdx ? 9 : 6;
+    s.classList.toggle('live', i === phaseIdx);
+    s.style.filter = i === phaseIdx ? 'url(#segGlow)' : 'none';
+  });
+  for (let i = 0; i < 7; i++) {
+    const t = document.getElementById('tick-' + i);
+    if (i < phaseIdx) { t.setAttribute('fill', phases[i].color); t.setAttribute('opacity', '0.7'); }
+    else if (i === phaseIdx) { t.setAttribute('fill', phases[i].color); t.setAttribute('opacity', '1'); }
+    else { t.setAttribute('fill', '#2a3344'); t.setAttribute('opacity', '1'); }
+  }
+  document.querySelectorAll('.tick-label').forEach((el, i) => {
+    el.classList.toggle('active', i === phaseIdx);
+    el.style.fill = i === phaseIdx ? phases[i].color : (i < phaseIdx ? '#a8a29e' : '#5b6577');
+  });
+  document.querySelectorAll('.dot').forEach((d, i) => {
+    d.classList.toggle('active', i === phaseIdx);
+    d.style.opacity = i <= phaseIdx ? 1 : 0.4;
+  });
+}
+
+function applyStopState(stopIdx) {
+  if (stopIdx < 0) {
+    document.querySelectorAll('.callout').forEach(c => c.classList.remove('show'));
+    document.querySelectorAll('.callout li').forEach(li => { li.classList.remove('revealed'); li.classList.remove('current'); });
+    actionPoints.forEach(ap => ap.gEl.classList.remove('show'));
+    feederFlag.classList.remove('show');
+    progressFill.style.width = '0%';
+    stepPill.innerHTML = `<span class="num">0</span> / ${stops.length}`;
+    houseEl.classList.remove('house-active');
+    document.querySelector('.frame').classList.remove('energized-link');
+    highlightPhase(-1);
+    return;
+  }
+  const stop = stops[stopIdx];
+  highlightPhase(stop.phase);
+
+  document.querySelectorAll('.callout').forEach(c => c.classList.remove('show'));
+  const cal = document.getElementById('cal-' + stop.phase);
+  if (cal) {
+    cal.classList.add('show');
+    const lis = cal.querySelectorAll('li');
+    lis.forEach((li, idx) => {
+      li.classList.remove('current');
+      if (stop.type === 'feeders') {
+        li.classList.add('revealed');
+      } else if (idx <= stop.itemIdx) {
+        li.classList.add('revealed');
+        if (idx === stop.itemIdx) li.classList.add('current');
+      } else {
+        li.classList.remove('revealed');
+      }
+    });
+  }
+  for (let p = 0; p < stop.phase; p++) {
+    const prevCal = document.getElementById('cal-' + p);
+    if (prevCal) prevCal.querySelectorAll('li').forEach(li => li.classList.add('revealed'));
+  }
+
+  actionPoints.forEach(ap => {
+    let reached = false;
+    if (ap.phase < stop.phase) reached = true;
+    else if (ap.phase === stop.phase) {
+      if (stop.type === 'feeders') reached = true;
+      else if (ap.idx <= stop.itemIdx) reached = true;
+    }
+    ap.gEl.classList.toggle('show', reached);
+  });
+
+  const feedersIdx = stops.findIndex(s => s.type === 'feeders');
+  feederFlag.classList.toggle('show', stopIdx >= feedersIdx);
+
+  progressFill.style.width = (((stopIdx + 1) / stops.length) * 100) + '%';
+  stepPill.innerHTML = `<span class="num">${stopIdx + 1}</span> / ${stops.length}`;
+
+  const isEnergized = stopIdx === stops.length - 1;
+  houseEl.classList.toggle('house-active', isEnergized);
+  document.querySelector('.frame').classList.toggle('energized-link', isEnergized);
+}
+
+function buildAnimSegments(fromSeg, fromT, toSeg, toT) {
+  const list = [];
+  if (toSeg === fromSeg) {
+    list.push({ segIdx: fromSeg, fromT, toT });
+  } else if (toSeg > fromSeg) {
+    list.push({ segIdx: fromSeg, fromT, toT: 1 });
+    for (let s = fromSeg + 1; s < toSeg; s++) list.push({ segIdx: s, fromT: 0, toT: 1 });
+    list.push({ segIdx: toSeg, fromT: 0, toT });
+  } else {
+    list.push({ segIdx: fromSeg, fromT, toT: 0 });
+    for (let s = fromSeg - 1; s > toSeg; s--) list.push({ segIdx: s, fromT: 1, toT: 0 });
+    list.push({ segIdx: toSeg, fromT: 1, toT });
+  }
+  return list;
+}
+
+function advanceToStop(targetIdx) {
+  if (playing) return;
+  if (targetIdx < -1 || targetIdx >= stops.length) return;
+  if (targetIdx === currentStop) return;
+
+  let startSeg, startT;
+  if (currentStop < 0) { startSeg = 0; startT = 0; }
+  else { const prev = stops[currentStop]; startSeg = prev.segIdx; startT = prev.t; }
+
+  if (targetIdx < 0) {
+    currentStop = -1;
+    setMarkerOnSegment(0, 0);
+    applyStopState(-1);
+    return;
+  }
+
+  const target = stops[targetIdx];
+  const animSegs = buildAnimSegments(startSeg, startT, target.segIdx, target.t);
+  playing = true;
+
+  let segPtr = 0;
+  let segStart = performance.now();
+  const speed = 1500;
+  let segDuration = Math.max(180, Math.abs(animSegs[segPtr].toT - animSegs[segPtr].fromT) * speed);
+
+  function updatePassageState(segIdx, tNow) {
+    highlightPhase(segIdx);
+    actionPoints.forEach(ap => {
+      if (ap.phase < segIdx) ap.gEl.classList.add('show');
+      else if (ap.phase === segIdx) {
+        const phase = phases[ap.phase];
+        const n = phase.items.length;
+        const padding = 0.16;
+        const apT = n === 1 ? 0.5 : padding + (ap.idx / (n - 1)) * (1 - 2 * padding);
+        if (tNow >= apT - 0.001) ap.gEl.classList.add('show');
+      }
+    });
+  }
+
+  function frame(now) {
+    const cur = animSegs[segPtr];
+    const elapsed = now - segStart;
+    const tNorm = Math.min(1, elapsed / segDuration);
+    const eased = tNorm < 0.5 ? 2*tNorm*tNorm : 1 - Math.pow(-2*tNorm + 2, 2)/2;
+    const tVal = cur.fromT + (cur.toT - cur.fromT) * eased;
+    setMarkerOnSegment(cur.segIdx, tVal);
+    updatePassageState(cur.segIdx, tVal);
+
+    if (tNorm >= 1) {
+      segPtr++;
+      if (segPtr < animSegs.length) {
+        segStart = performance.now();
+        segDuration = Math.max(180, Math.abs(animSegs[segPtr].toT - animSegs[segPtr].fromT) * speed);
+        requestAnimationFrame(frame);
+      } else {
+        currentStop = targetIdx;
+        applyStopState(targetIdx);
+        playing = false;
+        const btn = document.getElementById('playBtn');
+        btn.textContent = currentStop < stops.length - 1 ? 'Next Step ▶' : 'Replay ⟳';
+      }
+    } else {
+      requestAnimationFrame(frame);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+
+function goTo(phaseIdx) {
+  const targetStopIdx = stops.findIndex(s => s.phase === phaseIdx);
+  if (targetStopIdx >= 0) advanceToStop(targetStopIdx);
+}
+
+document.getElementById('playBtn').addEventListener('click', function() {
+  if (playing) return;
+  if (currentStop >= stops.length - 1) {
+    advanceToStop(-1);
+    setTimeout(() => advanceToStop(0), 250);
+    return;
+  }
+  this.textContent = 'Running...';
+  advanceToStop(currentStop + 1);
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (currentStop < stops.length - 1) advanceToStop(currentStop + 1);
+});
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (currentStop > 0) advanceToStop(currentStop - 1);
+  else if (currentStop === 0) advanceToStop(-1);
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  playing = false;
+  document.getElementById('playBtn').textContent = 'Play ▶';
+  advanceToStop(-1);
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
+  else if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
+  else if (e.code === 'Space') { e.preventDefault(); document.getElementById('playBtn').click(); }
+});
+
+window.addEventListener('load', () => {
+  placeActionPoints();
+  buildCallouts();
+  applyStopState(-1);
+  setTimeout(() => advanceToStop(0), 600);
+});
+</script>
 </body>
 </html>
