@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPAN Installation — Scope of Work</title>
+<title>SPAN Installation — Scope of Work (V3)</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -18,9 +18,9 @@
     --safety-orange: #ff8c1a;
     --solar-cyan: #22d3ee;
     --c-proc: #0cb560;
-    --c-trench: #c2410c;
+    --c-foundation: #c2410c;
     --c-frame: #f97316;
-    --c-rough: #facc15;
+    --c-rough: #f97316;  /* unified with FRAME — same on-site step */
     --c-trim: #94a3b8;
     --c-hot: #ef4444;
     --c-final: #06b6d4;
@@ -63,6 +63,18 @@
     text-transform: uppercase;
     margin-top: 2px;
   }
+  .title-rev {
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: var(--hi-vis);
+    color: #0a0e14;
+    padding: 2px 8px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
   .subtitle {
     font-size: 12px;
     color: var(--text-dim);
@@ -101,7 +113,7 @@
     margin-bottom: 22px;
   }
   .frame::before {
-    content: 'SPAN · INSTALLATION SCOPE OF WORK · DWG T-001';
+    content: 'SPAN · INSTALLATION SCOPE OF WORK · DWG T-001 · REV 3';
     position: absolute;
     top: 12px; left: 16px;
     font-size: 10px;
@@ -177,6 +189,18 @@
     align-items: center;
   }
   .callout-head .ph-num { color: var(--text-dim); font-size: 10px; }
+  .callout-trip-tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--hi-vis);
+    margin-bottom: 6px;
+    padding: 3px 6px;
+    background: rgba(255, 225, 0, 0.1);
+    border: 1px solid var(--hi-vis);
+    border-radius: 3px;
+    display: inline-block;
+  }
   .callout ul { list-style: none; counter-reset: step; }
   .callout li {
     font-size: 12.5px;
@@ -302,7 +326,7 @@
   }
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--c-proc), var(--c-trench), var(--c-frame), var(--c-rough), var(--c-trim), var(--c-hot), var(--c-final));
+    background: linear-gradient(90deg, var(--c-proc), var(--c-foundation), var(--c-frame), var(--c-rough), var(--c-trim), var(--c-hot), var(--c-final));
     width: 0%;
     transition: width 0.3s ease;
     box-shadow: 0 0 12px rgba(255, 225, 0, 0.5);
@@ -394,21 +418,21 @@
 <div class="stage">
   <header>
     <div>
-      <h1>SPAN INSTALLATION <span class="accent">SCOPE OF WORK</span></h1>
+      <h1>SPAN INSTALLATION <span class="accent">SCOPE OF WORK</span><span class="title-rev">REV 3</span></h1>
       <div class="title-2">FOR RESIDENTIAL NEW CONSTRUCTION</div>
-      <div class="subtitle">Procurement → Trench → Frame → Rough → Trim → Hot Check → Final / COE</div>
+      <div class="subtitle">Procurement · Pour Foundation · Frame + Rough · Trim · Hot Check · Final / COE</div>
     </div>
     <div class="legend">
       <div class="legend-item">
-        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ec-badge"/></svg></span>
+        <span class="legend-icon"><svg viewBox="0 0 40 40" width="36" height="36"><use href="#ec-badge" x="0" y="0" width="40" height="40"/></svg></span>
         Electrical Contractor
       </div>
       <div class="legend-item">
-        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ss-badge"/></svg></span>
+        <span class="legend-icon"><svg viewBox="0 0 40 40" width="36" height="36"><use href="#ss-badge" x="0" y="0" width="40" height="40"/></svg></span>
         Solar &amp; Storage Installer
       </div>
       <div class="legend-item">
-        <span class="legend-icon"><svg viewBox="-20 -20 40 40" width="36" height="36"><use href="#ho-badge"/></svg></span>
+        <span class="legend-icon"><svg viewBox="0 0 40 40" width="36" height="36"><use href="#ho-badge" x="0" y="0" width="40" height="40"/></svg></span>
         Homeowner / Low-Voltage
       </div>
     </div>
@@ -417,7 +441,6 @@
   <div class="frame">
     <div class="wave-area" id="waveArea">
 
-      <!-- Background: faint blueprint home elevation watermark -->
       <svg class="bg" viewBox="0 0 1700 800" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="skyTone" x1="0" x2="0" y1="0" y2="1">
@@ -426,56 +449,13 @@
           </linearGradient>
         </defs>
         <rect x="0" y="0" width="1700" height="800" fill="url(#skyTone)"/>
-
         <g stroke="#22d3ee" stroke-width="0.7" fill="none" opacity="0.55">
           <rect x="22" y="22" width="1656" height="756"/>
-          <line x1="22" y1="50" x2="1678" y2="50"/>
-          <line x1="22" y1="750" x2="1678" y2="750"/>
-        </g>
-
-        <g stroke="#22d3ee" stroke-width="1.3" fill="none" opacity="0.85" transform="translate(430, 140)">
-          <line x1="0" y1="500" x2="840" y2="500" stroke-width="2"/>
-          <rect x="20" y="280" width="800" height="220"/>
-          <rect x="120" y="120" width="640" height="160"/>
-          <line x1="100" y1="120" x2="780" y2="120" stroke-width="2"/>
-          <rect x="500" y="80" width="240" height="40"/>
-          <rect x="160" y="150" width="560" height="100"/>
-          <line x1="280" y1="150" x2="280" y2="250"/>
-          <line x1="400" y1="150" x2="400" y2="250"/>
-          <line x1="520" y1="150" x2="520" y2="250"/>
-          <line x1="640" y1="150" x2="640" y2="250"/>
-          <line x1="40" y1="280" x2="40" y2="500"/>
-          <line x1="60" y1="280" x2="60" y2="500"/>
-          <line x1="80" y1="280" x2="80" y2="500"/>
-          <line x1="100" y1="280" x2="100" y2="500"/>
-          <rect x="380" y="370" width="80" height="130"/>
-          <rect x="490" y="320" width="180" height="180"/>
-          <line x1="580" y1="320" x2="580" y2="500"/>
-          <line x1="490" y1="410" x2="670" y2="410"/>
-          <rect x="690" y="350" width="130" height="150"/>
-          <line x1="690" y1="380" x2="820" y2="380"/>
-          <line x1="690" y1="410" x2="820" y2="410"/>
-          <line x1="690" y1="440" x2="820" y2="440"/>
-          <line x1="690" y1="470" x2="820" y2="470"/>
-          <g stroke-width="0.9">
-            <rect x="510" y="84" width="220" height="32"/>
-            <line x1="566" y1="84" x2="566" y2="116"/>
-            <line x1="620" y1="84" x2="620" y2="116"/>
-            <line x1="674" y1="84" x2="674" y2="116"/>
-            <line x1="510" y1="100" x2="730" y2="100"/>
-          </g>
-        </g>
-
-        <g transform="translate(60, 720)" stroke="#22d3ee" stroke-width="0.8" fill="none" opacity="0.8">
-          <circle r="14"/>
-          <polygon points="0,-12 4,4 0,1 -4,4" fill="#22d3ee"/>
-          <text x="0" y="-18" font-size="9" fill="#22d3ee" text-anchor="middle" font-family="ui-monospace, Menlo, monospace">N</text>
         </g>
       </svg>
 
       <div class="grid-overlay"></div>
 
-      <!-- WAVE / TIMELINE -->
       <svg class="wave" viewBox="0 0 1700 800" preserveAspectRatio="none">
         <defs>
           <linearGradient id="timelineGrad" x1="0" x2="1" y1="0" y2="0">
@@ -525,13 +505,10 @@
           </symbol>
         </defs>
 
-        <!-- Timeline backbone -->
         <line x1="20" y1="400" x2="1580" y2="400" stroke="#2a3344" stroke-width="2"/>
         <line x1="20" y1="400" x2="1580" y2="400" stroke="url(#timelineGrad)" stroke-width="4" opacity="0.9"/>
-        <!-- Live progress: fills from start to current marker x as journey advances -->
         <line id="timelineProgress" x1="20" y1="400" x2="20" y2="400" stroke="#ffe100" stroke-width="6" opacity="0.95" stroke-linecap="round" filter="url(#segGlow)"/>
 
-        <!-- Phase tick rectangles -->
         <rect class="tick-rect" id="tick-0" x="20" y="396" width="200" height="8" fill="#2a3344"/>
         <rect class="tick-rect" id="tick-1" x="220" y="396" width="200" height="8" fill="#2a3344"/>
         <rect class="tick-rect" id="tick-2" x="420" y="396" width="200" height="8" fill="#2a3344"/>
@@ -540,7 +517,6 @@
         <rect class="tick-rect" id="tick-5" x="1020" y="396" width="200" height="8" fill="#2a3344"/>
         <rect class="tick-rect" id="tick-6" x="1220" y="396" width="200" height="8" fill="#2a3344"/>
 
-        <!-- Tick separators -->
         <g stroke="#3a455a" stroke-width="1">
           <line x1="20" y1="390" x2="20" y2="410"/>
           <line x1="220" y1="390" x2="220" y2="410"/>
@@ -552,37 +528,41 @@
           <line x1="1420" y1="390" x2="1420" y2="410"/>
         </g>
 
-        <!-- Phase labels -->
         <text class="tick-label" id="lbl-0" x="120" y="428" text-anchor="middle">PROCUREMENT</text>
-        <text class="tick-label" id="lbl-1" x="320" y="428" text-anchor="middle">TRENCH</text>
+        <text class="tick-label" id="lbl-1" x="320" y="428" text-anchor="middle">POUR FOUNDATION</text>
         <text class="tick-label" id="lbl-2" x="520" y="428" text-anchor="middle">FRAME</text>
         <text class="tick-label" id="lbl-3" x="720" y="428" text-anchor="middle">ROUGH</text>
         <text class="tick-label" id="lbl-4" x="920" y="428" text-anchor="middle">TRIM</text>
         <text class="tick-label" id="lbl-5" x="1120" y="428" text-anchor="middle">HOT CHECK</text>
         <text class="tick-label" id="lbl-6" x="1320" y="428" text-anchor="middle">FINAL / COE</text>
 
-        <!-- START tag -->
+        <!-- "Same on-site step" banner ABOVE the wave (out of the way of action points) -->
+        <g opacity="0.95">
+          <!-- Vertical drop lines connecting banner to FRAME / ROUGH label area -->
+          <line x1="465" y1="148" x2="465" y2="140" stroke="#f97316" stroke-width="1.5"/>
+          <line x1="775" y1="148" x2="775" y2="140" stroke="#f97316" stroke-width="1.5"/>
+          <!-- Banner box -->
+          <rect x="465" y="115" width="310" height="25" fill="#f97316" rx="3" stroke="#0a0e14" stroke-width="1"/>
+          <text x="620" y="132" text-anchor="middle" font-size="11" font-weight="900" fill="#0a0e14" letter-spacing="1.8">SAME ON-SITE STEP · FRAME + ROUGH</text>
+        </g>
+
         <g>
           <rect x="0" y="376" width="48" height="22" fill="#ffe100" rx="3"/>
           <text x="24" y="392" text-anchor="middle" font-size="11" font-weight="800" fill="#0a0e14" letter-spacing="1">START</text>
         </g>
 
-        <!-- WAVE SEGMENTS (procurement is trough first; alternates from there) -->
         <path class="seg" id="seg-0" d="M 20 400 Q 120 580 220 400" fill="none" stroke="#0cb560" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
         <path class="seg" id="seg-1" d="M 220 400 Q 320 220 420 400" fill="none" stroke="#c2410c" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
         <path class="seg" id="seg-2" d="M 420 400 Q 520 580 620 400" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
-        <path class="seg" id="seg-3" d="M 620 400 Q 720 220 820 400" fill="none" stroke="#facc15" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+        <path class="seg" id="seg-3" d="M 620 400 Q 720 220 820 400" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
         <path class="seg" id="seg-4" d="M 820 400 Q 920 580 1020 400" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
         <path class="seg" id="seg-5" d="M 1020 400 Q 1120 220 1220 400" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
         <path class="seg" id="seg-6" d="M 1220 400 Q 1320 580 1420 400" fill="none" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
-        <!-- Service drop from end of timeline to home's SPAN panel -->
         <line id="runout" x1="1420" y1="400" x2="1438" y2="392" stroke="#3a455a" stroke-width="3"/>
         <path id="serviceWire" d="M 1420 400 L 1434 392 L 1438 380" stroke="#ffe100" stroke-width="2.5" fill="none" opacity="0" stroke-linecap="round"/>
 
-        <!-- Action point group -->
         <g id="action-points"></g>
 
-        <!-- FEEDERS critical handoff flag (between ROUGH and TRIM, x=820) -->
         <g class="feeder-flag" id="feederFlag" transform="translate(820, 400)">
           <g class="crit-badge" transform="translate(0, -150)">
             <polygon points="0,-12 14,12 -14,12" fill="#ff8c1a" stroke="#0a0e14" stroke-width="1.5"/>
@@ -617,13 +597,11 @@
           </g>
         </g>
 
-        <!-- Marker -->
         <g class="marker-pulse">
           <circle id="markerHalo" cx="20" cy="400" r="20" fill="#ffe100" opacity="0.18"/>
           <circle id="marker" cx="20" cy="400" r="10" fill="#ffe100" stroke="#fff" stroke-width="2" filter="url(#markerGlow)"/>
         </g>
 
-        <!-- Destination home — modern blueprint elevation, energizes at last step -->
         <g id="house" transform="translate(1432, 240)">
           <path class="arc" d="M -10 60 Q -35 90 -5 130" stroke="#ffe100" stroke-width="2.5" fill="none"/>
           <path class="arc" d="M 195 60 Q 225 100 190 140" stroke="#22d3ee" stroke-width="2.5" fill="none"/>
@@ -700,21 +678,21 @@ const phases = [
       { role: "shared", text: "Responsible party places order for SPAN Panel",
         note: "(could be Electrician, Builder, or Solar provider)" }
     ] },
-  { name: "TRENCH", color: "#c2410c", anchorAbove: true,
+  { name: "POUR FOUNDATION", color: "#c2410c", anchorAbove: true,
     items: [
       { role: "ec", text: "Install Service Equipment" }
     ] },
-  { name: "FRAME", color: "#f97316", anchorAbove: false,
+  { name: "FRAME", color: "#f97316", anchorAbove: false, sameStepWithNext: true,
     items: [
       { role: "ss", text: "Blocking in wall for Battery", note: "(if applicable)" },
-      { role: "ec", text: "Install SPAN Panel" }
+      { role: "ec", text: "Meter release + Install SPAN Panel" }
     ] },
-  { name: "ROUGH", color: "#facc15", anchorAbove: true,
+  { name: "ROUGH", color: "#f97316", anchorAbove: true, sameStepWithPrev: true,
     items: [
-      { role: "ec", text: "Rough Electrical" },
-      { role: "ss", text: "Low Voltage rough: SPAN → MID / Battery" },
-      { role: "ec", text: "Low Voltage rough: SPAN → future router" },
-      { role: "ec", text: "Low Voltage rough: SPAN → EV charger" }
+      { role: "ec", text: "Rough electrical" },
+      { role: "ss", text: "Low Voltage: SPAN → MID / Battery" },
+      { role: "ec", text: "Low Voltage: CAT6 router → SPAN" },
+      { role: "ec", text: "Low Voltage: SPAN → EV charger" }
     ] },
   { name: "TRIM", color: "#94a3b8", anchorAbove: false,
     items: [
@@ -723,6 +701,7 @@ const phases = [
     ] },
   { name: "HOT CHECK", color: "#ef4444", anchorAbove: true,
     items: [
+      { role: "ec", text: "Connect Low Voltage: SPAN → Router" },
       { role: "ec", text: "Commission SPAN as 'Panel Only'" },
       { role: "ss", text: "Connect Low Voltage: SPAN → MID / Battery" },
       { role: "ss", text: "Commission Solar &amp; Storage equipment" },
@@ -730,9 +709,8 @@ const phases = [
     ] },
   { name: "FINAL / COE", color: "#06b6d4", anchorAbove: false,
     items: [
-      { role: "ec", text: "Printed breaker schedule in clear sleeve" },
-      { role: "ho", text: "Connect SPAN to home router (HO or LV)" },
-      { role: "ho", text: "SPAN Home App → Claim My Panel" }
+      { role: "ec", text: "Install breaker schedule (clear sleeve)" },
+      { role: "ho", text: "SPAN App → Claim My Panel" }
     ] }
 ];
 
@@ -743,7 +721,6 @@ const roleLabel = {
   shared: "EC + S&S COORDINATION"
 };
 
-// ---- Build phase dots ----
 const dotsEl = document.getElementById('phaseDots');
 phases.forEach((p, i) => {
   const d = document.createElement('div');
@@ -756,7 +733,6 @@ phases.forEach((p, i) => {
   dotsEl.appendChild(d);
 });
 
-// ---- Wave segments ----
 const segments = [];
 for (let i = 0; i < 7; i++) segments.push(document.getElementById('seg-' + i));
 const timelineProgress = document.getElementById('timelineProgress');
@@ -807,7 +783,6 @@ function placeActionPoints() {
       chip.appendChild(chipText);
       g.appendChild(chip);
 
-      // Role badge ON the curve (BIGGER for jobsite legibility)
       if (item.role === 'shared') {
         const ecUse = document.createElementNS(SVG_NS, 'use');
         ecUse.setAttribute('href', '#ec-badge');
@@ -836,7 +811,6 @@ function placeActionPoints() {
   });
 }
 
-// ---- Build callouts ----
 const waveAreaEl = document.getElementById('waveArea');
 function buildCallouts() {
   document.querySelectorAll('.callout').forEach(c => c.remove());
@@ -852,7 +826,11 @@ function buildCallouts() {
     el.style.left = xPct + '%';
     el.style.setProperty('--anchor-y', yPct + '%');
     el.style.setProperty('--phase-color', phase.color);
-    let html = `<div class="callout-head"><span>${phase.name}</span><span class="ph-num">PH ${String(i).padStart(2, '0')}</span></div><ul>`;
+    let tripTag = '';
+    if (phase.sameStepWithNext || phase.sameStepWithPrev) {
+      tripTag = `<div class="callout-trip-tag">SAME ON-SITE STEP · FRAME + ROUGH</div>`;
+    }
+    let html = `<div class="callout-head"><span>${phase.name}</span><span class="ph-num">PH ${String(i).padStart(2, '0')}</span></div>${tripTag}<ul>`;
     phase.items.forEach(it => {
       const noteHtml = it.note ? `<div class="item-note">${it.note}</div>` : '';
       html += `<li>${it.text}<span class="role-tag ${it.role}">· ${roleLabel[it.role]}</span>${noteHtml}</li>`;
@@ -863,7 +841,6 @@ function buildCallouts() {
   });
 }
 
-// ---- Build flat list of stops (every action item + FEEDERS milestone) ----
 const stops = [];
 phases.forEach((phase, pIdx) => {
   const n = phase.items.length;
